@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Check</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:#00ff00;
+    font-family:Consolas, monospace;
+    overflow:hidden;
+}
+
+#start{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#111;
+}
+
+button{
+    padding:15px 35px;
+    font-size:22px;
+    border:none;
+    cursor:pointer;
+    background:#0078ff;
+    color:white;
+    border-radius:8px;
+}
+
+#hack{
+    display:none;
+    padding:20px;
+}
+
+h1{
+    color:red;
+    text-align:center;
+    font-size:50px;
+    animation:blink .5s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:0.3;}
+}
+
+#log{
+    margin-top:20px;
+    font-size:20px;
+    line-height:1.6;
+}
+
+#final{
+    display:none;
+    text-align:center;
+    margin-top:30px;
+    font-size:26px;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">
+    <button onclick="start()">Click Here</button>
+</div>
+
+<div id="hack">
+    <h1>⚠ YOU HAVE BEEN HACKED ⚠</h1>
+    <div id="log"></div>
+
+    <div id="final">
+        😂 Just a prank!<br>
+        Created by Sultan abdullah coding
+    </div>
+</div>
+
+<script>
+const messages = [
+"Connecting...",
+"Accessing system files...",
+"Bypassing security...",
+"Stealing passwords...",
+"Uploading data...",
+"Almost done...",
+"Complete!"
+];
+
+function start(){
+    document.getElementById("start").style.display="none";
+    document.getElementById("hack").style.display="block";
+
+    let log = document.getElementById("log");
+    let final = document.getElementById("final");
+    let i = 0;
+
+    let interval = setInterval(() => {
+        if(i < messages.length){
+            log.innerHTML += "> " + messages[i] + "<br>";
+            i++;
+        } else {
+            clearInterval(interval);
+            setTimeout(() => {
+                final.style.display = "block";
+            }, 800);
+        }
+    }, 700);
+}
+</script>
+
+</body>
+</html>
